@@ -399,7 +399,6 @@
 <body>
 
 <table class="main-table">
-  <!-- ШАПКА -->
   <tr>
     <td class="banner-cell">
 <div class="ascii-banner">███╗   ███╗███╗   ██╗███╗   ██╗██╗  ██╗    ███╗   ██╗███████╗██╗  ██╗ ██████╗ ███████╗██╗   ██╗███████╗
@@ -411,7 +410,6 @@
     </td>
   </tr>
 
-  <!-- НАВИГАЦИЯ + ВЫБОР ЯЗЫКА -->
   <tr>
     <td class="nav-cell">
       <div class="nav-flex">
@@ -431,7 +429,6 @@
     </td>
   </tr>
 
-  <!-- ==================== ВКЛАДКА 1: МУЗЫКА ==================== -->
   <tbody id="sec-music">
     <tr>
       <th class="sec-bar" data-i18n="sec_news">:: NEWS</th>
@@ -450,7 +447,7 @@
     </tr>
     <tr>
       <td>
-        <p data-i18n="bio_text">MNNK NEKOSYS — пишу Touhou-style, breakcore, hyperpop и делаю собственный лиминальный данмаку-рогалик на Godot 4.</p>
+        <p data-i18n="bio_text">MNNK NEKOSYS — пишу Touhou-style, breakcore, hyperpop и делаю свой лиминальный данмаку-рогалик.</p>
         <div class="links-inline">
           <a href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
           <a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
@@ -505,7 +502,6 @@
     </tr>
   </tbody>
 
-  <!-- ==================== ВКЛАДКА 2: ИГРА ==================== -->
   <tbody id="sec-game" class="hidden">
     <tr>
       <th class="sec-bar" data-i18n="sec_game">:: FLOOR ZERO: SOUL ROULETTE — СТРАНИЦА ПРОЕКТА</th>
@@ -525,8 +521,7 @@
               <div class="tag-strip">
                 <span class="g-tag">DANMAKU / BULLET HELL</span>
                 <span class="g-tag">LIMINAL / BACKROOMS</span>
-                <span class="g-tag">CHUNK WORLD</span>
-                <span class="g-tag">1PX HITBOX</span>
+                <span class="g-tag">ROGUELIKE</span>
               </div>
 
               <button type="button" class="lore-jump-btn" id="jump-lore-btn" data-i18n="btn_read_lore">[ ЧИТАТЬ ЛОР // LORE ↗ ]</button>
@@ -536,7 +531,6 @@
               <div class="meta-kv"><span>Status:</span> In development</div>
               <div class="meta-kv"><span>Author:</span> MNNK NEKOSYS</div>
               <div class="meta-kv"><span>Genre:</span> Bullet Hell / Roguelike</div>
-              <div class="meta-kv"><span>Engine:</span> Godot 4</div>
               <div class="meta-kv"><span>Platforms:</span> Windows, Android</div>
               <div class="meta-kv"><span>Players:</span> 1-2 (Co-op)</div>
               <div class="meta-kv"><span>OST:</span> MNNK NEKOSYS</div>
@@ -564,7 +558,6 @@
     </tr>
   </tbody>
 
-  <!-- ==================== ВКЛАДКА 3: ЛОР ==================== -->
   <tbody id="sec-lore" class="hidden">
     <tr>
       <th class="sec-bar" data-i18n="sec_lore_title">:: LORE // ДО ТОГО КАК ВСЁ НАЧАЛОСЬ</th>
@@ -608,7 +601,6 @@
     </tr>
   </tbody>
 
-  <!-- ПОДВАЛ -->
   <tr>
     <td style="padding: 8px 14px; background: #060001;">
       <div class="footer-cell">
@@ -626,7 +618,7 @@ document.addEventListener('DOMContentLoaded', function() {
       sec_news: ":: NEWS",
       news_1: "Начата разработка проекта FLOOR ZERO: SOUL ROULETTE.",
       sec_about: ":: ABOUT & LINKS",
-      bio_text: "MNNK NEKOSYS — пишу Touhou-style, breakcore, hyperpop и делаю собственный лиминальный данмаку-рогалик на Godot 4.",
+      bio_text: "MNNK NEKOSYS — пишу Touhou-style, breakcore, hyperpop и делаю свой лиминальный данмаку-рогалик.",
       sec_sc: ":: SOUNDCLOUD ARCHIVE (AMCYRCHAN)",
       track_all: "05. Полный поток треков (SoundCloud)",
       sec_game: ":: FLOOR ZERO: SOUL ROULETTE — СТРАНИЦА ПРОЕКТА",
@@ -647,13 +639,13 @@ document.addEventListener('DOMContentLoaded', function() {
       lore_h3: "03 // ПРОБУЖДЕНИЕ НА НУЛЕВОМ ЭТАЖЕ",
       lore_3_p1: "Он открывает глаза в бесконечном пустом помещении с низкими потолками, пожелтевшими стенами и противно гудящими офисными лампами. Нет ни карты, ни стартового снаряжения, ни подсказок — только тишина коридоров, уходящих в темноту во все стороны.",
       lore_3_p2: "В конце прохода из мрака появляются искажённые силуэты, и воздух перед ними начинает заполняться плотными рядами ярко-красных светящихся снарядов.",
-      frag_log: "<span style=\\"color: #ff1a3c;\\">[NEW_GAME // 00:00]:</span> На этом предыстория обрывается. Всё, что произойдёт дальше — выживет ли он и сможет ли пробиться сквозь этажи — начинается в ту секунду, когда ты впервые берёшь управление на стартовом уровне."
+      frag_log: "<span style=\"color: #ff1a3c;\">[NEW_GAME // 00:00]:</span> На этом предыстория обрывается. Всё, что произойдёт дальше — выживет ли он и сможет ли пробиться сквозь этажи — начинается в ту секунду, когда ты впервые берёшь управление на стартовом уровне."
     },
     en: {
       sec_news: ":: NEWS",
       news_1: "Development of FLOOR ZERO: SOUL ROULETTE has started.",
       sec_about: ":: ABOUT & LINKS",
-      bio_text: "MNNK NEKOSYS — making Touhou-style, breakcore, hyperpop, and developing a liminal bullet-hell roguelike in Godot 4.",
+      bio_text: "MNNK NEKOSYS — making Touhou-style, breakcore, hyperpop, and developing a liminal bullet-hell roguelike.",
       sec_sc: ":: SOUNDCLOUD ARCHIVE (AMCYRCHAN)",
       track_all: "05. Full SoundCloud Stream (All Tracks)",
       sec_game: ":: FLOOR ZERO: SOUL ROULETTE — PROJECT PAGE",
@@ -674,13 +666,13 @@ document.addEventListener('DOMContentLoaded', function() {
       lore_h3: "03 // AWAKENING ON FLOOR ZERO",
       lore_3_p1: "He opens his eyes inside an endless empty facility with low ceilings, yellowed walls, and buzzing office lights. There is no map, no starter gear, no hints — only silent hallways stretching into darkness in every direction.",
       lore_3_p2: "At the far end of the corridor, distorted silhouettes emerge from the gloom, and the air in front of them begins filling with dense rows of glowing crimson projectiles.",
-      frag_log: "<span style=\\"color: #ff1a3c;\\">[NEW_GAME // 00:00]:</span> Here the backstory cuts off. Everything that happens next — whether he survives and breaks through the floors — begins the exact second you take control on the starting level."
+      frag_log: "<span style=\"color: #ff1a3c;\">[NEW_GAME // 00:00]:</span> Here the backstory cuts off. Everything that happens next — whether he survives and breaks through the floors — begins the exact second you take control on the starting level."
     },
     jp: {
       sec_news: ":: NEWS / お知らせ",
       news_1: "プロジェクト「FLOOR ZERO: SOUL ROULETTE」の開発を開始。",
       sec_about: ":: プロフィール & リンク",
-      bio_text: "MNNK NEKOSYS — 東方アレンジ風、ブレイクコア、ハイパーポップの制作と、Godot 4によるリミナル弾幕ローグライクの開発。",
+      bio_text: "MNNK NEKOSYS — 東方アレンジ風、ブレイクコア、ハイパーポップの制作と、リミナル弾幕ローグライクの開発。",
       sec_sc: ":: SOUNDCLOUD アーカイブ (AMCYRCHAN)",
       track_all: "05. 全トラック一覧 (SoundCloud ストリーム)",
       sec_game: ":: FLOOR ZERO: SOUL ROULETTE — プロジェクト概要",
@@ -701,7 +693,7 @@ document.addEventListener('DOMContentLoaded', function() {
       lore_h3: "03 // 零階での目覚め",
       lore_3_p1: "低い天井と黄ばんだ壁、耳障りな音を立てて唸る蛍光灯が続く無人の空間で彼は目を開ける。地図も初期装備もヒントもない——ただ四方の闇へと伸びる静かな回廊があるだけ。",
       lore_3_p2: "通路の奥の暗がりから歪んだ影が姿を現し、その前の空間が真っ赤に輝く無数の弾幕で埋め尽くされていく。",
-      frag_log: "<span style=\\"color: #ff1a3c;\\">[NEW_GAME // 00:00]:</span> 前日譚はここで途切れる。この先彼が生き延び、階層を突破できるかどうか——そのすべては、君が最初のステージで初めて操作を握るその瞬間から始まる。"
+      frag_log: "<span style=\"color: #ff1a3c;\">[NEW_GAME // 00:00]:</span> 前日譚はここで途切れる。この先彼が生き延び、階層を突破できるかどうか——そのすべては、君が最初のステージで初めて操作を握るその瞬間から始まる。"
     }
   };
 
