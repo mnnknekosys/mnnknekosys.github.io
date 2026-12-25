@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MNNK NEKOSYS — 零階</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Tiny5&family=VT323&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-smooth: never;
+    text-rendering: optimizeSpeed;
+  }
+
+  body {
+    background-color: #050001;
+    color: #d8ccd0;
+    font-family: 'Tiny5', 'DotGothic16', monospace;
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 16px 8px 48px;
+    letter-spacing: 0.3px;
+  }
+
+  a {
+    color: #ff1a3c;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    background: #ff1a3c;
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .main-table {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border: 1px solid #6b0012;
+    background-color: #0a0103;
+  }
+
+  .main-table td, .main-table th {
+    border: 1px solid #45000c;
+    padding: 11px 14px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .banner-cell {
+    background-color: #000000;
+    padding: 0 !important;
+    border-bottom: 2px solid #9e001b !important;
+  }
+
+  .ascii-banner {
+    font-family: 'VT323', monospace;
+    font-size: 13px;
+    line-height: 1.05;
+    color: #ff1a3c;
+    padding: 14px 16px;
+    white-space: pre;
+    overflow-x: auto;
+    background: repeating-linear-gradient(
+      0deg,
+      #000000,
+      #000000 2px,
+      #0d0003 2px,
+      #0d0003 4px
+    );
+  }
+
+  .nav-cell {
+    background: #120003;
+    padding: 8px 14px !important;
+  }
+
+  .nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-tabs-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-sep {
+    color: #45000c;
+    font-family: 'Silkscreen', monospace;
+    font-size: 12px;
+  }
+
+  .nav-tab {
+    background: none;
+    border: none;
+    color: #8f6b71;
+    font-family: 'Silkscreen', 'DotGothic16', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 3px 6px;
+  }
+
+  .nav-tab:hover {
+    color: #ffffff;
+  }
+
+  .nav-tab.active {
+    color: #ff1a3c;
+    font-weight: bold;
+    background: #240007;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .lang-btn {
+    background: #080002;
+    border: 1px solid #45000c;
+    color: #8f6b71;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+
+  .lang-btn:hover {
+    color: #ffffff;
+    border-color: #8f6b71;
+  }
+
+  .lang-btn.active {
+    background: #ff1a3c;
+    color: #000000;
+    border-color: #ff1a3c;
+  }
+
+  .sec-bar {
+    background: #1a0005 !important;
+    color: #ff1a3c !important;
+    font-family: 'Press Start 2P', 'DotGothic16', monospace;
+    font-size: 10px;
+    font-weight: normal;
+    padding: 8px 14px !important;
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+
+  .news-row {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .news-date {
+    font-family: 'Silkscreen', monospace;
+    font-size: 11px;
+    color: #ff1a3c;
+    flex-shrink: 0;
+  }
+
+  .track-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 6px;
+    border-bottom: 1px dotted #38000a;
+    cursor: pointer;
+    gap: 12px;
+    font-family: 'DotGothic16', monospace;
+    font-size: 14px;
+  }
+
+  .track-row:last-child {
+    border-bottom: none;
+  }
+
+  .track-row:hover {
+    background: #1c0005;
+    color: #ffffff;
+  }
+
+  .track-row.current {
+    color: #ff1a3c;
+    background: #170004;
+  }
+
+  .track-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+    font-family: 'Silkscreen', monospace;
+    font-size: 11px;
+  }
+
+  .track-bpm {
+    color: #7d5b61;
+  }
+
+  .sc-wrap {
+    margin-top: 12px;
+    border: 1px solid #45000c;
+    background: #050001;
+    position: relative;
+  }
+
+  .sc-wrap iframe {
+    display: block;
+    background: #050001;
+  }
+
+  .sc-fallback {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: #0d0003;
+    border-top: 1px solid #300008;
+    font-family: 'Silkscreen', monospace;
+    font-size: 10px;
+    color: #7d5b61;
+  }
+
+  .inner-grid {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .inner-grid td {
+    border: none;
+    padding: 0;
+  }
+
+  .inner-left {
+    padding-right: 16px !important;
+  }
+
+  .inner-right {
+    width: 235px;
+    border-left: 1px solid #45000c !important;
+    padding-left: 14px !important;
+    font-family: 'Tiny5', 'DotGothic16', monospace;
+  }
+
+  @media (max-width: 650px) {
+    .inner-left, .inner-right {
+      display: block;
+      width: 100%;
+      padding: 0 !important;
+      border: none !important;
+    }
+    .inner-right {
+      margin-top: 18px;
+      padding-top: 14px !important;
+      border-top: 1px solid #45000c !important;
+    }
+  }
+
+  .lore-part-title {
+    font-family: 'Silkscreen', 'DotGothic16', monospace;
+    font-size: 12px;
+    color: #ff1a3c;
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+
+  .lore-part-title:first-child {
+    margin-top: 0;
+  }
+
+  .lore-text {
+    margin-bottom: 12px;
+    color: #d8ccd0;
+  }
+
+  .lore-jump-btn {
+    display: inline-block;
+    margin-top: 12px;
+    background: #1a0005;
+    border: 1px solid #6b0012;
+    color: #ff1a3c;
+    font-family: 'Silkscreen', 'DotGothic16', monospace;
+    font-size: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  .lore-jump-btn:hover {
+    background: #ff1a3c;
+    color: #000000;
+  }
+
+  .meta-kv {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .meta-kv span {
+    color: #7d5b61;
+  }
+
+  .dl-box {
+    margin-top: 14px;
+    padding: 9px 10px;
+    border: 1px solid #45000c;
+    background: #0d0003;
+    font-family: 'Silkscreen', 'DotGothic16', monospace;
+    font-size: 11px;
+  }
+
+  .dl-status {
+    color: #8f6b71;
+    margin-top: 4px;
+  }
+
+  .log-item {
+    margin-bottom: 12px;
+  }
+
+  .log-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .log-title {
+    font-family: 'Silkscreen', 'DotGothic16', monospace;
+    font-size: 12px;
+    color: #ff1a3c;
+    margin-bottom: 4px;
+  }
+
+  .memo-box {
+    font-family: 'Tiny5', 'DotGothic16', monospace;
+    font-size: 15px;
+    color: #a88288;
+    background: #070002;
+    padding: 9px 11px;
+    border: 1px solid #300008;
+    margin-top: 14px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .links-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-family: 'Silkscreen', monospace;
+    font-size: 12px;
+  }
+
+  .footer-cell {
+    font-family: 'Silkscreen', 'DotGothic16', monospace;
+    font-size: 11px;
+    color: #6e4e54;
+    background: #060001;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<table class="main-table">
+  <tr>
+    <td class="banner-cell">
+<div class="ascii-banner">███╗   ███╗███╗   ██╗███╗   ██╗██╗  ██╗    ███╗   ██╗███████╗██╗  ██╗ ██████╗ ███████╗██╗   ██╗███████╗
+████╗ ████║████╗  ██║████╗  ██║██║ ██╔╝    ████╗  ██║██╔════╝██║ ██╔╝██╔═══██╗██╔════╝╚██╗ ██╔╝██╔════╝
+██╔████╔██║██╔██╗ ██║██╔██╗ ██║█████╔╝     ██╔██╗ ██║█████╗  █████╔╝ ██║   ██║███████╗ ╚████╔╝ ███████╗
+██║╚██╔╝██║██║╚██╗██║██║╚██╗██║██╔═██╗     ██║╚██╗██║██╔══╝  ██╔═██╗ ██║   ██║╚════██║  ╚██╔╝  ╚════██║
+██║ ╚═╝ ██║██║ ╚████║██║ ╚████║██║  ██╗    ██║ ╚████║███████╗██║  ██╗╚██████╔╝███████║   ██║   ███████║
+╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝╚═╝  ╚═╝    ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝   ╚══════╝</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="nav-cell">
+      <div class="nav-flex">
+        <div class="nav-tabs-group">
+          <button type="button" id="t-music" class="nav-tab active" data-sec="music">[ 1. MUSIC / LINKS ]</button>
+          <span class="nav-sep">/</span>
+          <button type="button" id="t-game" class="nav-tab" data-sec="game">[ 2. FLOOR ZERO ]</button>
+          <span class="nav-sep">/</span>
+          <button type="button" id="t-lore" class="nav-tab" data-sec="lore">[ 3. LORE // 零階 ]</button>
+        </div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="jp">JP</button>
+        </div>
+      </div>
+    </td>
+  </tr>
+
+  <!-- ==================== ВКЛАДКА 1: МУЗЫКА ==================== -->
+  <tbody id="sec-music">
+    <tr>
+      <th class="sec-bar" data-i18n="sec_news">:: NEWS</th>
+    </tr>
+    <tr>
+      <td>
+        <div class="news-row">
+          <span class="news-date">2026.12.23</span>
+          <span data-i18n="news_1">Начата разработка проекта FLOOR ZERO: SOUL ROULETTE.</span>
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <th class="sec-bar" data-i18n="sec_about">:: ABOUT &amp; LINKS</th>
+    </tr>
+    <tr>
+      <td>
+        <p data-i18n="bio_text">MNNK NEKOSYS — пишу Touhou-style, breakcore, hyperpop и делаю собственный лиминальный данмаку-рогалик на Godot 4.</p>
+        <div class="links-inline">
+          <a href="https://x.com/mnnknekosys" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://t.me/mnnknekosysmemo" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://www.youtube.com/@mnnknekosys" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://soundcloud.com/amcyrchan" target="_blank" rel="noopener">SoundCloud</a>
+          <a href="https://www.tiktok.com/@mnnknekosys" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </td>
+    </tr>
+
+    <tr>
+      <th class="sec-bar" data-i18n="sec_sc">:: SOUNDCLOUD ARCHIVE (AMCYRCHAN)</th>
+    </tr>
+    <tr>
+      <td>
+        <div class="track-row current" data-track="https://soundcloud.com/amcyrchan/eogost">
+          <span>01. echoes of a broken bell ｜ Echoes of Gensō OST</span>
+          <span class="track-meta"><span class="track-bpm">[OST]</span><span class="track-act">[PLAY]</span></span>
+        </div>
+        <div class="track-row" data-track="https://soundcloud.com/amcyrchan/rrnnmost">
+          <span>02. Riptide Requiem | NoNamelessMore OST</span>
+          <span class="track-meta"><span class="track-bpm">[OST]</span><span class="track-act">[LOAD]</span></span>
+        </div>
+        <div class="track-row" data-track="https://soundcloud.com/amcyrchan/yuki-no-furu-madobe">
+          <span>03. 雪の降る窓辺で2027年の冬を待っていたのに、結局君は来なかった</span>
+          <span class="track-meta"><span class="track-bpm">[152BPM]</span><span class="track-act">[LOAD]</span></span>
+        </div>
+        <div class="track-row" data-track="https://soundcloud.com/amcyrchan/glitched-reality-165bpm">
+          <span>04. バグだらけの仮想世界で君と踊る165BPMのハイパーポップ (Disconnected Server ver.)</span>
+          <span class="track-meta"><span class="track-bpm">[165BPM]</span><span class="track-act">[LOAD]</span></span>
+        </div>
+        <div class="track-row" data-track="https://soundcloud.com/amcyrchan">
+          <span data-i18n="track_all">05. Полный поток треков (SoundCloud)</span>
+          <span class="track-meta"><span class="track-bpm">[FEED]</span><span class="track-act">[ALL]</span></span>
+        </div>
+
+        <div class="sc-wrap">
+          <iframe id="sc-player" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/amcyrchan/eogost&color=%23ff1a3c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+          <div class="sc-fallback">
+            <span>STREAM: SOUNDCLOUD.COM/AMCYRCHAN</span>
+            <a id="sc-direct-link" href="https://soundcloud.com/amcyrchan/eogost" target="_blank" rel="noopener">OPEN DIRECT ↗</a>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+
+  <!-- ==================== ВКЛАДКА 2: ИГРА ==================== -->
+  <tbody id="sec-game" class="hidden">
+    <tr>
+      <th class="sec-bar" data-i18n="sec_game">:: FLOOR ZERO: SOUL ROULETTE — СТРАНИЦА ПРОЕКТА</th>
+    </tr>
+    <tr>
+      <td>
+        <table class="inner-grid">
+          <tr>
+            <td class="inner-left">
+              <p style="color: #ffffff; margin-bottom: 10px;" data-i18n="game_p1">
+                <strong>Нулевой Этаж</strong> — закрытый уровень под основанием Башни, которого нет ни на одной карте.
+              </p>
+              <p style="margin-bottom: 10px;" data-i18n="game_p2">
+                Бесконечные пустые коридоры, мигающий свет и запертые залы, где из темноты вылетают сотни красных огней. Сюда проваливаются без снаряжения — и единственный способ выбраться отсюда живым лежит через самую глубину этажа.
+              </p>
+
+              <button type="button" class="lore-jump-btn" data-sec-jump="lore" data-i18n="btn_read_lore">[ ЧИТАТЬ ЛОР // LORE ↗ ]</button>
+            </td>
+
+            <td class="inner-right">
+              <div class="meta-kv"><span>Status:</span> In development</div>
+              <div class="meta-kv"><span>Author:</span> MNNK NEKOSYS</div>
+              <div class="meta-kv"><span>Genre:</span> Bullet Hell / Roguelike</div>
+              <div class="meta-kv"><span>Engine:</span> Godot 4</div>
+              <div class="meta-kv"><span>Platforms:</span> Windows, Android</div>
+              <div class="meta-kv"><span>Players:</span> 1-2 (Co-op)</div>
+              <div class="meta-kv"><span>OST:</span> MNNK NEKOSYS</div>
+
+              <div class="dl-box">
+                <div style="color: #ff1a3c;">:: DOWNLOAD</div>
+                <div class="dl-status" data-i18n="dl_status">[ BUILD 0.1 — PROTOTYPE ]</div>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <tr>
+      <th class="sec-bar" data-i18n="sec_devlog">:: DEVLOG / ПАТЧНОУТЫ</th>
+    </tr>
+    <tr>
+      <td>
+        <div class="log-item">
+          <div class="log-title" data-i18n="log1_t">v0.1 — Первый прототип</div>
+          <div data-i18n="log1_b">Готов первый играбельный прототип версии 0.1.</div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+
+  <!-- ==================== ВКЛАДКА 3: ЛОР ==================== -->
+  <tbody id="sec-lore" class="hidden">
+    <tr>
+      <th class="sec-bar" data-i18n="sec_lore">:: ARCHIVE // LORE — ДО НАЧАЛА ИГРЫ</th>
+    </tr>
+    <tr>
+      <td>
+        <div class="lore-part-title" data-i18n="lore_h1">01 // ЖИЗНЬ ДО ПРОВАЛА</div>
+        <p class="lore-text" data-i18n="lore_p1">
+          Серые будни в спальном районе, затяжная депрессия и день сурка: пустая комната, синий свет монитора по ночам, остывший энергетик на столе и чаты, в которых давно никто не пишет первым. Единственной отдушиной были игры и аниме — миры, где у тебя есть сила, понятные правила и те, кто прикроет спину. Он засыпал под гул системного блока с одной мыслью: «Хочу проснуться там. Где угодно, только не здесь».
+        </p>
+
+        <div class="lore-part-title" data-i18n="lore_h2">02 // СБОЙ ВМЕСТО ИСЕКАЯ</div>
+        <p class="lore-text" data-i18n="lore_p2">
+          Одной бессонной ночью экран перед ним на долю секунды пошёл статикой, а шум улицы за окном оборвался. Он ждал классического перерождения — яркого света, окна характеристик или гильдии искателей приключений. Вместо этого он почувствовал ледяной холод мокрого бетона под ладонями и резкий запах старой пыли.
+        </p>
+
+        <div class="lore-part-title" data-i18n="lore_h3">03 // ПРОБУЖДЕНИЕ НА НУЛЕВОМ ЭТАЖЕ</div>
+        <p class="lore-text" data-i18n="lore_p3">
+          Он открывает глаза в бесконечном пустом помещении с низкими потолками, пожелтевшими стенами и противно гудящими офисными лампами. Ни карты, ни снаряжения, ни подсказок — только коридоры, уходящие в темноту. В конце прохода из мрака появляются искажённые силуэты, и воздух перед ними начинает заполняться плотными рядами ярко-красных огней.
+        </p>
+
+        <div class="memo-box" data-i18n="frag_log">
+          <span style="color: #ff1a3c;">[NEW_GAME // 00:00]:</span> На этом предыстория обрывается. Всё, что случится дальше, начинается в ту секунду, когда ты впервые берёшь управление на стартовом уровне.
+        </div>
+      </td>
+    </tr>
+  </tbody>
+
+  <tr>
+    <td style="padding: 8px 14px; background: #060001;">
+      <div class="footer-cell">
+        <span>MNNK NEKOSYS // 零階</span>
+        <span>LAST UPDATE: 2026.12.25</span>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var i18n = {
+    ru: {
+      sec_news: ":: NEWS",
+      news_1: "Начата разработка проекта FLOOR ZERO: SOUL ROULETTE.",
+      sec_about: ":: ABOUT & LINKS",
+      bio_text: "MNNK NEKOSYS — пишу Touhou-style, breakcore, hyperpop и делаю собственный лиминальный данмаку-рогалик на Godot 4.",
+      sec_sc: ":: SOUNDCLOUD ARCHIVE (AMCYRCHAN)",
+      track_all: "05. Полный поток треков (SoundCloud)",
+      sec_game: ":: FLOOR ZERO: SOUL ROULETTE — СТРАНИЦА ПРОЕКТА",
+      game_p1: "<strong>Нулевой Этаж</strong> — закрытый уровень под основанием Башни, которого нет ни на одной карте.",
+      game_p2: "Бесконечные пустые коридоры, мигающий свет и запертые залы, где из темноты вылетают сотни красных огней. Сюда проваливаются без снаряжения — и единственный способ выбраться отсюда живым лежит через самую глубину этажа.",
+      btn_read_lore: "[ ЧИТАТЬ ЛОР // LORE ↗ ]",
+      dl_status: "[ BUILD 0.1 — PROTOTYPE ]",
+      sec_devlog: ":: DEVLOG / ПАТЧНОУТЫ",
+      log1_t: "v0.1 — Первый прототип",
+      log1_b: "Готов первый играбельный прототип версии 0.1.",
+      sec_lore: ":: ARCHIVE // LORE — ДО НАЧАЛА ИГРЫ",
+      lore_h1: "01 // ЖИЗНЬ ДО ПРОВАЛА",
+      lore_p1: "Серые будни в спальном районе, затяжная депрессия и день сурка: пустая комната, синий свет монитора по ночам, остывший энергетик на столе и чаты, в которых давно никто не пишет первым. Единственной отдушиной были игры и аниме — миры, где у тебя есть сила, понятные правила и те, кто прикроет спину. Он засыпал под гул системного блока с одной мыслью: «Хочу проснуться там. Где угодно, только не здесь».",
+      lore_h2: "02 // СБОЙ ВМЕСТО ИСЕКАЯ",
+      lore_p2: "Одной бессонной ночью экран перед ним на долю секунды пошёл статикой, а шум улицы за окном оборвался. Он ждал классического перерождения — яркого света, окна характеристик или гильдии искателей приключений. Вместо этого он почувствовал ледяной холод мокрого бетона под ладонями и резкий запах старой пыли.",
+      lore_h3: "03 // ПРОБУЖДЕНИЕ НА НУЛЕВОМ ЭТАЖЕ",
+      lore_p3: "Он открывает глаза в бесконечном пустом помещении с низкими потолками, пожелтевшими стенами и противно гудящими офисными лампами. Ни карты, ни снаряжения, ни подсказок — только коридоры, уходящие в темноту. В конце прохода из мрака появляются искажённые силуэты, и воздух перед ними начинает заполняться плотными рядами ярко-красных огней.",
+      frag_log: "<span style=\"color: #ff1a3c;\">[NEW_GAME // 00:00]:</span> На этом предыстория обрывается. Всё, что случится дальше, начинается в ту секунду, когда ты впервые берёшь управление на стартовом уровне."
+    },
+    en: {
+      sec_news: ":: NEWS",
+      news_1: "Development of FLOOR ZERO: SOUL ROULETTE has started.",
+      sec_about: ":: ABOUT & LINKS",
+      bio_text: "MNNK NEKOSYS — making Touhou-style, breakcore, hyperpop, and developing a liminal bullet-hell roguelike in Godot 4.",
+      sec_sc: ":: SOUNDCLOUD ARCHIVE (AMCYRCHAN)",
+      track_all: "05. Full SoundCloud Stream (All Tracks)",
+      sec_game: ":: FLOOR ZERO: SOUL ROULETTE — PROJECT PAGE",
+      game_p1: "<strong>Floor Zero</strong> — a sealed sub-level beneath the Tower's foundation, missing from every map.",
+      game_p2: "Endless empty corridors, flickering lights, and locked halls where hundreds of crimson lights erupt from the dark. You fall in with nothing — and the only way out alive leads straight through the deepest part of the floor.",
+      btn_read_lore: "[ READ LORE // 零階 ↗ ]",
+      dl_status: "[ BUILD 0.1 — PROTOTYPE ]",
+      sec_devlog: ":: DEVLOG / PATCH NOTES",
+      log1_t: "v0.1 — First Prototype",
+      log1_b: "First playable prototype v0.1 is ready.",
+      sec_lore: ":: ARCHIVE // LORE — BEFORE NEW GAME",
+      lore_h1: "01 // LIFE BEFORE THE FALL",
+      lore_p1: "Gray days in a bleak suburb, lingering depression, and an endless loop: an empty room, blue monitor glow at night, flat energy drinks on the desk, and dead chats where nobody texts first. Games and anime were his only escape — worlds with clear rules, real strength, and people watching your back. He fell asleep to the hum of his PC with one thought: 'I want to wake up there. Anywhere but here.'",
+      lore_h2: "02 // GLITCH INSTEAD OF ISEKAI",
+      lore_p2: "One sleepless night, the screen flickered with static for a split second, and the street noise outside cut off completely. He expected a classic reincarnation — blinding light, a status window, or an adventurers' guild. Instead, his palms hit ice-cold wet concrete, filled with the sharp smell of old dust.",
+      lore_h3: "03 // AWAKENING ON FLOOR ZERO",
+      lore_p3: "He opens his eyes in an endless empty expanse with low ceilings, yellowed walls, and buzzing fluorescent office lights. No map, no gear, no hints — just corridors stretching into the dark. At the far end of the hall, distorted silhouettes emerge from the gloom, and the air before them begins to fill with dense rows of crimson lights.",
+      frag_log: "<span style=\"color: #ff1a3c;\">[NEW_GAME // 00:00]:</span> The backstory ends right here. Everything that happens next begins the exact second you take control on the first floor."
+    },
+    jp: {
+      sec_news: ":: NEWS / お知らせ",
+      news_1: "プロジェクト「FLOOR ZERO: SOUL ROULETTE」の開発を開始。",
+      sec_about: ":: プロフィール & リンク",
+      bio_text: "MNNK NEKOSYS — 東方アレンジ風、ブレイクコア、ハイパーポップの制作と、Godot 4によるリミナル弾幕ローグライクの開発。",
+      sec_sc: ":: SOUNDCLOUD アーカイブ (AMCYRCHAN)",
+      track_all: "05. 全トラック一覧 (SoundCloud ストリーム)",
+      sec_game: ":: FLOOR ZERO: SOUL ROULETTE — プロジェクト概要",
+      game_p1: "<strong>零階 (Floor Zero)</strong> — 塔の土台の底に封鎖された、どの地図にも載っていない地下階層。",
+      game_p2: "終わりのない無人の回廊、点滅する蛍光灯、そして闇の中から無数の赤い光弾が溢れ出す閉鎖空間。何一つ持たずに落ちたこの場所から生きて戻る道は、階層の最深部を抜ける以外にない。",
+      btn_read_lore: "[ ストーリー / LORE を読む ↗ ]",
+      dl_status: "[ BUILD 0.1 — PROTOTYPE ]",
+      sec_devlog: ":: 開発ログ / 更新履歴",
+      log1_t: "v0.1 — 初期プロトタイプ完成",
+      log1_b: "最初のプレイアブルプロトタイプ（v0.1）が完成。",
+      sec_lore: ":: ARCHIVE // LORE — ニューゲーム開始前",
+      lore_h1: "01 // 墜落前の日常",
+      lore_p1: "灰色の団地での単調な日々、終わらない鬱屈とループする日常——何もない部屋、深夜のモニターの青い光、机の上の冷めたエナジードリンク、誰も先に連絡をくれないチャット画面。唯一の逃げ場はゲームとアニメだった。力と明確なルール、そして背中を預けられる仲間がいる世界。彼はPCファンの唸り声を聞きながら、ただ一つの願いを抱いて眠りについた。『あっちの世界で目を覚ましたい。ここ以外ならどこでもいい』。",
+      lore_h2: "02 // 異世界転生ではなくエラー",
+      lore_p2: "ある眠れない夜、目の前の画面が一瞬だけ砂嵐に乱れ、窓の外の街の音が完全に消えた。眩い光やステータス画面、冒険者ギルドのような王道の転生を期待していた。しかし掌に伝わってきたのは、湿った冷たいコンクリートの感触と、古い埃の匂いだった。",
+      lore_h3: "03 // 零階での目覚め",
+      lore_p3: "目を開けると、そこは低い天井と黄ばんだ壁、不快に唸るオフィス用蛍光灯が続く無限の空間だった。地図も装備もヒントもない——ただ暗闇へと伸びる回廊だけ。通路の奥の闇から歪んだ人影が現れ、その前の空間が濃密な真紅の光弾で埋め尽くされていく。",
+      frag_log: "<span style=\"color: #ff1a3c;\">[NEW_GAME // 00:00]:</span> 前日譚はここで途切れる。この先のすべては、君が最初の階層で初めて操作を握ったその瞬間から始まる。"
+    }
+  };
+
+  function openSec(name) {
+    var sections = ['music', 'game', 'lore'];
+    sections.forEach(function(s) {
+      var secEl = document.getElementById('sec-' + s);
+      var tabEl = document.getElementById('t-' + s);
+      if (secEl) secEl.classList.toggle('hidden', s !== name);
+      if (tabEl) tabEl.classList.toggle('active', s === name);
+    });
+  }
+
+  document.querySelectorAll('.nav-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      openSec(btn.getAttribute('data-sec'));
+    });
+  });
+
+  document.querySelectorAll('[data-sec-jump]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      openSec(btn.getAttribute('data-sec-jump'));
+      window.scrollTo(0, 0);
+    });
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var lang = btn.getAttribute('data-lang');
+      document.querySelectorAll('.lang-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      document.documentElement.lang = lang;
+
+      var dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict && dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('.track-row').forEach(function(row) {
+    row.addEventListener('click', function() {
+      var url = row.getAttribute('data-track');
+      document.querySelectorAll('.track-row').forEach(function(r) {
+        r.classList.remove('current');
+        r.querySelector('.track-act').textContent = '[LOAD]';
+      });
+      row.classList.add('current');
+      row.querySelector('.track-act').textContent = '[PLAY]';
+
+      var directLink = document.getElementById('sc-direct-link');
+      if (directLink) {
+        directLink.href = url;
+      }
+
+      var frame = document.getElementById('sc-player');
+      frame.height = (url === 'https://soundcloud.com/amcyrchan') ? '300' : '166';
+      frame.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&color=%23ff1a3c&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
