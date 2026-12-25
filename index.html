@@ -348,11 +348,15 @@
   }
 
   .log-item {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dotted #38000a;
   }
 
   .log-item:last-child {
     margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
 
   .log-title {
@@ -537,7 +541,7 @@
 
               <div class="dl-box">
                 <div style="color: #ff1a3c;">:: DOWNLOAD</div>
-                <div class="dl-status" data-i18n="dl_status">[ BUILD 0.1 — PROTOTYPE ]</div>
+                <div class="dl-status" data-i18n="dl_status">[ BUILD 0.2 — IN PROGRESS ]</div>
               </div>
             </td>
           </tr>
@@ -551,8 +555,12 @@
     <tr>
       <td>
         <div class="log-item">
+          <div class="log-title" data-i18n="log2_t">v0.2 — Бесконечные этажи и биомы</div>
+          <div data-i18n="log2_b">Добавлена генерация огромных запутанных этажей, три зоны глубины, безопасные аванпосты для передышки и тактическая карта с ручными метками.</div>
+        </div>
+        <div class="log-item">
           <div class="log-title" data-i18n="log1_t">v0.1 — Первый прототип</div>
-          <div data-i18n="log1_b">Готов первый играбельный прототип версии 0.1.</div>
+          <div data-i18n="log1_b">Собраны три стартовых класса, система стрельбы и увороты от плотных залпов.</div>
         </div>
       </td>
     </tr>
@@ -625,10 +633,12 @@ document.addEventListener('DOMContentLoaded', function() {
       game_desc_1: "<strong>Нулевой Этаж</strong> — закрытый уровень под основанием Башни, которого нет ни на одной карте.",
       game_desc_2: "Бесконечные пустые коридоры, мигающий свет и запертые залы, где из темноты вылетают сотни красных огней. Сюда проваливаются без снаряжения — и единственный способ выбраться отсюда живым лежит через самую глубину этажа.",
       btn_read_lore: "[ ЧИТАТЬ ЛОР // LORE ↗ ]",
-      dl_status: "[ BUILD 0.1 — PROTOTYPE ]",
+      dl_status: "[ BUILD 0.2 — IN PROGRESS ]",
       sec_devlog: ":: DEVLOG / ПАТЧНОУТЫ",
+      log2_t: "v0.2 — Бесконечные этажи и биомы",
+      log2_b: "Добавлена генерация огромных запутанных этажей, три зоны глубины, безопасные аванпосты для передышки и тактическая карта с ручными метками.",
       log1_t: "v0.1 — Первый прототип",
-      log1_b: "Готов первый играбельный прототип версии 0.1.",
+      log1_b: "Собраны три стартовых класса, система стрельбы и увороты от плотных залпов.",
       sec_lore_title: ":: LORE // ДО ТОГО КАК ВСЁ НАЧАЛОСЬ",
       lore_h1: "01 // ЖИЗНЬ ДО ПРОВАЛА",
       lore_1_p1: "Обычный парень из серого спального района, застрявший в затяжной депрессии и дне сурка. Одни и те же маршруты, пустая комната, синий свет монитора по ночам, остывший энергетик на столе и чаты, в которых давно никто не пишет первым.",
@@ -652,10 +662,12 @@ document.addEventListener('DOMContentLoaded', function() {
       game_desc_1: "<strong>Floor Zero</strong> — a sealed sub-level beneath the Tower's foundation, absent from every map.",
       game_desc_2: "Endless empty corridors, flickering fluorescent lights, and locked halls where hundreds of crimson lights tear out of the dark. You drop in with no gear — and the only way out alive lies through the deepest sector of the floor.",
       btn_read_lore: "[ READ LORE // 零階 ↗ ]",
-      dl_status: "[ BUILD 0.1 — PROTOTYPE ]",
+      dl_status: "[ BUILD 0.2 — IN PROGRESS ]",
       sec_devlog: ":: DEVLOG / PATCH NOTES",
+      log2_t: "v0.2 — Endless Floors & Biomes",
+      log2_b: "Added sprawling labyrinth floors, three depth zones, safe outposts for resting, and a tactical map with custom markers.",
       log1_t: "v0.1 — First Prototype",
-      log1_b: "First playable prototype v0.1 is ready.",
+      log1_b: "Built three starter classes, shooting mechanics, and dense bullet-pattern dodging.",
       sec_lore_title: ":: LORE // BEFORE IT ALL BEGAN",
       lore_h1: "01 // LIFE BEFORE THE FALL",
       lore_1_p1: "An ordinary guy from a bleak concrete suburb, stuck in lingering depression and an endless loop of identical days. The same empty room, blue monitor glow at night, a warm energy drink on the desk, and dead chats where nobody texts first anymore.",
@@ -679,10 +691,12 @@ document.addEventListener('DOMContentLoaded', function() {
       game_desc_1: "<strong>零階 (Floor Zero)</strong> —— 塔の基盤の下に封鎖された、どの地図にも載っていない技術階層。",
       game_desc_2: "終わりのない無人の回廊、点滅する蛍光灯、そして闇の中から無数の赤い光弾が飛び交う閉鎖空間。装備もないままここへ落ちた者が生き残る道は、階層の最深部を突破することだけだ。",
       btn_read_lore: "[ ストーリー / LOREを読む ↗ ]",
-      dl_status: "[ BUILD 0.1 — PROTOTYPE ]",
+      dl_status: "[ BUILD 0.2 — IN PROGRESS ]",
       sec_devlog: ":: 開発ログ / 更新履歴",
-      log1_t: "v0.1 — 初期プロトタイプ完成",
-      log1_b: "最初のプレイアブルプロトタイプ（v0.1）が完成。",
+      log2_t: "v0.2 — 無限階層とバイオーム",
+      log2_b: "広大な迷宮フロア、3つの深度エリア、休息用の安全地帯「前哨基地」、手動マーカー付きマップを追加。",
+      log1_t: "v0.1 — 初期プロトタイプ",
+      log1_b: "3つの初期クラス、ショットシステム、高密度弾幕の回避アクションを実装。",
       sec_lore_title: ":: LORE // すべてが始まる前",
       lore_h1: "01 // 墜落前の日常",
       lore_1_p1: "灰色のベッドタウンで、終わらない鬱屈と同じ日々の繰り返しに閉じ込められていた普通の青年。変わらない部屋、深夜のモニターの青い光、机の上で冷めたエナジードリンク、そして誰も先に連絡をくれない静かなチャット欄。",
